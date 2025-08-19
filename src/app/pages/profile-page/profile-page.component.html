@@ -1,0 +1,142 @@
+<main class="main">
+  <div class="container">
+    <section class="profile" role="region" aria-label="Профиль пользователя">
+      <div class="profile-card">
+        @if (profile()) {
+        <h2 class="section-heading">Профиль</h2>
+
+        <div class="profile-container">
+          <div class="profile-block" @slideFadeIn>
+            <div class="profile-info">
+              <div class="profile-row">
+                <strong>Email: </strong>
+                <span class="profile-value">{{ profile()!.name }}</span>
+              </div>
+
+              <div class="profile-row">
+                <strong>Адрес: </strong>
+                <span class="profile-value">{{
+                  profile()!.address || "Не указан"
+                }}</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button
+                type="button"
+                class="button button-primary"
+                (click)="openModal()"
+              >
+                Изменить адрес
+              </button>
+            </div>
+          </div>
+          <div class="profile-block">
+            <button type="button" class="button" (click)="logout()">
+              Выйти из профиля
+            </button>
+          </div>
+        </div>
+
+        <div class="orders">
+          <h2 class="section-heading">Заказы</h2>
+
+          @if (orders().length === 0) {
+          <div>Заказов нет</div>
+          } @else { @for (it of orders(); track it.id) {
+          <details @slideFadeIn>
+            <summary>
+              <div class="table">
+                <div class="order-meta">
+                  <div class="order-id">Заказ № {{ it.id }}</div>
+                  <div class="order-restaurant">
+                    Ресторан: {{ getRestaurantName(it.restaurant_id) }}
+                  </div>
+                  <div class="order-date">
+                    {{ it.createdAt | date : "dd.MM.yyyy, HH:mm" }}
+                  </div>
+                </div>
+                <div class="order-sum">Сумма: {{ it.total_price }} ₽</div>
+                <div class="order-status" [attr.data-status]="it.status">
+                  {{ it.status }}
+                </div>
+              </div>
+              <div class="summary-chevron-up">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="feather feather-chevron-down"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </summary>
+
+            <div class="summary-content">
+              <div class="summary-heading">
+                <h4>Состав заказа</h4>
+              </div>
+              <div class="order-details">
+                <div class="order-table">
+                  <div class="order-table-header">
+                    <div>Блюдо</div>
+                    <div>Кол-во</div>
+                    <div>Цена</div>
+                    <div>Сумма</div>
+                  </div>
+
+                  @for (item of it.items; track item.id) {
+                  <div class="order-table-row">
+                    <div class="item-name">{{ item.food_name }}</div>
+                    <div class="item-qty">{{ item.quantity }}</div>
+                    <div class="item-price">{{ item.food_price ?? 0 }} ₽</div>
+                    <div class="item-total">
+                      {{ (item.food_price ?? 0) * item.quantity }} ₽
+                    </div>
+                  </div>
+                  }
+                </div>
+              </div>
+              <div class="summary-footer">
+                <h4>Итого: {{ it.total_price }} ₽</h4>
+              </div>
+            </div>
+            <div class="summary-chevron-down">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="feather feather-chevron-up"
+              >
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </div>
+          </details>
+          } }
+        </div>
+
+        @if (error()) {
+        <div class="error">{{ error() }}</div>
+        }
+
+        <app-address-modal></app-address-modal>
+
+        } @else {
+        <div>Загрузка профиля...</div>
+        }
+      </div>
+    </section>
+  </div>
+</main>

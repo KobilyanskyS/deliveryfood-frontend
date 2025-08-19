@@ -1,0 +1,46 @@
+@if (cartService.modalOpen()) {
+<div class="modal is-open">
+  <div class="modal-dialog" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3 class="modal-title">Корзина</h3>
+      <img class="close" src="icons/close.png" (click)="close()" />
+    </div>
+
+    <div class="modal-body">
+      @if (cartService.cart().length === 0) {
+      <div>Корзина пуста</div>
+      } @else { @for (it of cartService.cart(); track it.food_id) {
+      <div class="food-row">
+        <span class="food-name">{{ it.food_name }}</span>
+        <strong class="food-price">{{ it.food_price * it.quantity }} ₽</strong>
+
+        <div class="food-counter">
+          <button class="counter-button" (click)="decrement(it.food_id)">
+            -
+          </button>
+          <span class="counter">{{ it.quantity }}</span>
+          <button class="counter-button" (click)="increment(it.food_id)">
+            +
+          </button>
+        </div>
+      </div>
+      } }
+    </div>
+
+    @if (cartService.cart().length > 0) {
+    <div class="modal-footer">
+      <span class="modal-pricetag">{{ total() }} ₽</span>
+      <div class="footer-buttons">
+        <button
+          class="button button-primary"
+          [routerLink]="['/order']"
+          (click)="close()"
+        >
+          Оформить заказ
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}

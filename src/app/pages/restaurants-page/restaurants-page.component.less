@@ -1,0 +1,113 @@
+.input {
+  .input-common;
+}
+.input-search {
+  margin-left: auto;
+  width: 300px;
+  background-image: url(/icons/search.svg);
+}
+
+.section-heading {
+  .section-heading-common;
+}
+.section-title {
+  .section-title-common;
+}
+
+.card {
+  .card-base();
+  margin-bottom: 30px;
+  flex-basis: 31%;
+}
+.cards {
+  .row-wrap();
+}
+.card-image {
+  .card-image-common;
+}
+.card-text {
+  .card-text-common;
+}
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title {
+  margin: 0;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 24px;
+  line-height: 32px;
+  color: @text-color;
+}
+.card-title-reg {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 32px;
+  margin-bottom: 10px;
+}
+.card-tag {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 20px;
+  color: @card-bg;
+  background: #262626;
+  border-radius: 2px;
+  padding: 1px 8px;
+}
+.card-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.card-buttons {
+  display: flex;
+  align-items: center;
+  margin-top: 24px;
+}
+.card-price-bold {
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 32px;
+  margin-left: 30px;
+}
+.rating {
+  margin-right: 26px;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 32px;
+  color: #ffc107;
+}
+.price,
+.category {
+  font-size: 18px;
+  line-height: 32px;
+  color: @muted-color;
+}
+.price {
+  margin-right: 10px;
+}
+.ingredients {
+  font-size: 18px;
+  line-height: 21px;
+  color: @muted-color;
+}
+.category {
+  .ellipsis(150px);
+}
+.price:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background-color: @muted-color;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 50%;
+  margin-left: 10px;
+}
+
+@import "../../styles/shared.less";

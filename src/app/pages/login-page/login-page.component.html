@@ -1,0 +1,106 @@
+<main class="main">
+  <div class="container">
+    <section class="login-form" role="region" aria-label="Форма входа">
+      <div class="login-form__container">
+        <h3 class="login-form__title">Вход</h3>
+
+        @if (mode() === 'email') {
+        <div class="login-form__inputs">
+          <input
+            type="text"
+            placeholder="Введите email"
+            class="login-form__input"
+            [value]="email()"
+            (input)="email.set($any($event.target).value)"
+          />
+          <button
+            type="button"
+            class="login-form__button"
+            (click)="sendOtp()"
+            [disabled]="loading()"
+          >
+            {{ loading() ? "Отправка..." : "Отправить код" }}
+          </button>
+        </div>
+
+        <div class="login-form__switch">
+          <a role="button" (click)="switchToPassword()">Войти по паролю</a>
+        </div>
+
+        @if (message()) {
+        <div class="message">{{ message() }}</div>
+        } @if (error()) {
+        <div class="error">{{ error() }}</div>
+        } } @if (mode() === 'otp') {
+        <div class="login-form__inputs">
+          <input
+            type="text"
+            placeholder="Введите email"
+            class="login-form__input"
+            [value]="email()"
+            (input)="email.set($any($event.target).value)"
+          />
+          <input
+            type="text"
+            placeholder="Введите код из письма"
+            class="login-form__input"
+            [value]="otp()"
+            (input)="otp.set($any($event.target).value)"
+          />
+          <button
+            type="button"
+            class="login-form__button"
+            (click)="submitOtp()"
+            [disabled]="loading()"
+          >
+            {{ loading() ? "Вход..." : "Войти" }}
+          </button>
+        </div>
+
+        <div class="login-form__switch">
+          <a role="button" (click)="switchToPassword()">Войти по паролю</a>
+        </div>
+
+        @if (message()) {
+        <div class="message">{{ message() }}</div>
+        } @if (error()) {
+        <div class="error">{{ error() }}</div>
+        } } @if (mode() === 'password') {
+        <div class="login-form__inputs">
+          <input
+            type="text"
+            placeholder="Введите email"
+            class="login-form__input"
+            [value]="email()"
+            (input)="email.set($any($event.target).value)"
+          />
+          <input
+            type="password"
+            placeholder="Введите пароль"
+            class="login-form__input"
+            [value]="password()"
+            (input)="password.set($any($event.target).value)"
+          />
+          <button
+            type="button"
+            class="login-form__button"
+            (click)="submitPassword()"
+            [disabled]="loading()"
+          >
+            {{ loading() ? "Вход..." : "Войти" }}
+          </button>
+        </div>
+
+        <div class="login-form__switch">
+          <a role="button" (click)="mode.set('email')">Получить код по email</a>
+        </div>
+
+        @if (message()) {
+        <div class="message">{{ message() }}</div>
+        } @if (error()) {
+        <div class="error">{{ error() }}</div>
+        } }
+      </div>
+    </section>
+  </div>
+</main>

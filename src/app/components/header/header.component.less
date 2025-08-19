@@ -1,0 +1,39 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.input {
+  .input-common;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+}
+
+.button {
+  .btn-base();
+}
+.button:hover {
+  .button-hover-muted();
+}
+
+.button-primary {
+  .btn-primary();
+  margin-right: 10px;
+}
+.button-primary:hover {
+  .button-primary-hover();
+}
+
+.button-icon {
+  margin-right: 6px;
+}
+.button-card-text {
+  margin-right: 10px;
+}
+
+@import "../../styles/shared.less";

@@ -1,0 +1,81 @@
+<main class="main">
+  <div class="container">
+    <section class="restaurants">
+      @if (restaurant) {
+      <div class="section-heading">
+        <h2 class="section-title">{{ restaurant.name }}</h2>
+        <div class="card-info">
+          <div class="rating">
+            <img src="icons/star.svg" alt="rating" class="rating-star" />
+            {{ restaurant.raiting }}
+          </div>
+          <div class="price">От {{ restaurant.amount_price }} ₽</div>
+          <div class="category">{{ restaurant.category }}</div>
+        </div>
+      </div>
+      } @else {
+      <div class="section-heading">
+        <h2 class="section-title">Загрузка...</h2>
+      </div>
+      }
+
+      <div class="cards">
+        @for (item of restaurantsService.food(); track item.id) {
+        <div class="card" @cardAppearUp>
+          <img
+            [src]="api + item.img_src"
+            [alt]="item.name"
+            class="card-image"
+          />
+          <div class="card-text">
+            <div class="card-heading">
+              <h3 class="card-title card-title-reg">{{ item.name }}</h3>
+            </div>
+            <div class="card-info">
+              <div class="ingredients">{{ item.composition }}</div>
+            </div>
+
+            <div class="card-buttons">
+              @if (cartService.getQuantity(item.id) === 0) {
+              <button
+                class="button button-primary"
+                (click)="cartService.add(item.id, item.name, item.price)"
+              >
+                <span class="button-card-text">В корзину</span>
+                <img
+                  src="icons/shopping-cart-white.svg"
+                  alt="shopping-cart"
+                  class="button-card-image"
+                />
+              </button>
+              } @else {
+              <div class="food-counter">
+                <button
+                  class="counter-button"
+                  (click)="cartService.decrement(item.id)"
+                >
+                  -
+                </button>
+                <span class="counter">{{
+                  cartService.getQuantity(item.id)
+                }}</span>
+                <button
+                  class="counter-button"
+                  (click)="cartService.increment(item.id)"
+                >
+                  +
+                </button>
+              </div>
+              }
+
+              <strong class="card-price-bold">{{ item.price }} ₽</strong>
+            </div>
+          </div>
+        </div>
+        } @if (restaurantsService.food().length === 0) {
+        <div class="no-items">Нет доступных блюд</div>
+        }
+      </div>
+    </section>
+  </div>
+</main>

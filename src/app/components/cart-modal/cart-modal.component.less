@@ -1,0 +1,71 @@
+.modal {
+  .modal-overlay();
+}
+.is-open {
+  .modal-open();
+}
+.modal-dialog {
+  .modal-dialog-base();
+}
+.modal-header {
+  .modal-header-base(45px);
+}
+.modal-title {
+  .modal-title-base(36px, 42px, bold);
+}
+.modal-body {
+  margin-bottom: 52px;
+}
+.food-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d9d9d9;
+  margin-bottom: 15px;
+}
+.food-name {
+  font-weight: normal;
+  font-size: 18px;
+  line-height: 32px;
+}
+.food-price {
+  margin-left: auto;
+  margin-right: 47px;
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 32px;
+}
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-buttons {
+  display: flex;
+  align-items: center;
+}
+.modal-pricetag {
+  background: #262626;
+  border-radius: 5px;
+  color: #ffffff;
+  padding: 15px 20px;
+  font-size: 20px;
+  line-height: 23px;
+}
+
+.button {
+  .btn-base();
+}
+.button:hover {
+  .button-hover-muted();
+}
+.button-primary {
+  .btn-primary();
+  margin-right: 10px;
+}
+.button-primary:hover {
+  .button-primary-hover();
+}
+
+@import "../../styles/shared.less";

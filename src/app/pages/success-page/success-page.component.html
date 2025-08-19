@@ -1,0 +1,23 @@
+<main class="main">
+  <div class="container">
+    <div class="success-container">
+      <div class="success-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3"
+            d="M5 13l4 4L19 7"
+          ></path>
+        </svg>
+      </div>
+      <h1 class="success-title">Заказ создан</h1>
+      <p class="success-message">Отследить заказ вы можете в своём профиле.</p>
+      <div class="action-buttons">
+        <button class="btn btn-primary" [routerLink]="['/profile']">
+          Перейти в профиль
+        </button>
+      </div>
+    </div>
+  </div>
+</main>

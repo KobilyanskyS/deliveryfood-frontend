@@ -1,0 +1,77 @@
+<main class="main">
+  <div class="container">
+    <section class="order" role="region" aria-label="Оформление заказа">
+      <h2 class="section-heading">Оформление заказа</h2>
+
+      <div class="order-layout">
+        <div class="order-address" @slideFadeIn>
+          <h3>Адрес доставки</h3>
+          <div class="address-value">
+            @if (address()) {
+            <div>{{ address() }}</div>
+            } @else {
+            <div class="muted">Адрес не указан</div>
+            }
+          </div>
+
+          <div class="address-actions">
+            <button
+              class="button button-secondary"
+              type="button"
+              (click)="openModal()"
+            >
+              Изменить адрес
+            </button>
+          </div>
+          <app-address-modal></app-address-modal>
+        </div>
+
+        <div class="order-items" @slideFadeIn>
+          <h3>Ваши блюда</h3>
+
+          @if (cart().length === 0) {
+          <div class="muted">Корзина пуста</div>
+          } @else {
+          <div class="items-table">
+            <div class="items-header">
+              <div>Блюдо</div>
+              <div class="item-qty">Кол-во</div>
+              <div class="item-price">Цена</div>
+              <div class="item-total">Сумма</div>
+            </div>
+
+            @for (it of cart(); track it.food_id) {
+            <div class="items-row">
+              <div class="item-name">{{ it.food_name }}</div>
+              <div class="item-qty">{{ it.quantity }}</div>
+              <div class="item-price">{{ it.food_price }} ₽</div>
+              <div class="item-total">{{ it.food_price * it.quantity }} ₽</div>
+            </div>
+            }
+          </div>
+
+          <div class="order-total">
+            <div>Итого:</div>
+            <div class="total-value">{{ totalPrice() }} ₽</div>
+          </div>
+
+          <div class="order-actions">
+            <button
+              class="button button-primary"
+              type="button"
+              (click)="placeOrder()"
+              [disabled]="loading()"
+            >
+              {{ loading() ? "Оформление..." : "Сделать заказ" }}
+            </button>
+          </div>
+          } @if (message()) {
+          <div class="message">{{ message() }}</div>
+          } @if (error()) {
+          <div class="error">{{ error() }}</div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

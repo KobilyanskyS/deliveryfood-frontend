@@ -1,0 +1,48 @@
+@if (modalOpen()) {
+<div class="modal is-open">
+  <div class="modal-dialog" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3 class="modal-title">Изменение адреса</h3>
+      <img class="close" src="icons/close.png" (click)="close()" />
+    </div>
+
+    <div class="modal-body">
+      <form (submit)="save()" class="modal-form">
+        <div class="form-row">
+          <input
+            class="input-address"
+            name="address"
+            type="text"
+            placeholder="Введите адрес"
+            [value]="address()"
+            (input)="address.set($any($event.target).value)"
+          />
+        </div>
+        <div class="form-actions">
+          <button
+            type="button"
+            class="button button-primary"
+            (click)="save()"
+            [disabled]="loading()"
+          >
+            {{ loading() ? "Сохранение..." : "Сохранить" }}
+          </button>
+          <button
+            type="button"
+            class="button"
+            (click)="close()"
+            [disabled]="loading()"
+          >
+            Отмена
+          </button>
+        </div>
+        @if (message()) {
+        <div class="message">{{ message() }}</div>
+        } @if (error()) {
+        <div class="error">{{ error() }}</div>
+        }
+      </form>
+    </div>
+  </div>
+</div>
+}

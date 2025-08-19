@@ -1,0 +1,68 @@
+.modal {
+  .modal-overlay();
+}
+.is-open {
+  .modal-open();
+}
+.modal-dialog {
+  .modal-dialog-base();
+}
+.modal-header {
+  .modal-header-base(45px);
+}
+.modal-title {
+  .modal-title-base(30px, 42px, bold);
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: column;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+.form-name {
+  font-weight: normal;
+  font-size: 18px;
+  line-height: 32px;
+}
+.form-label {
+  color: @text-color;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-actions {
+  display: flex;
+  align-items: center;
+}
+
+.button {
+  .btn-base();
+}
+.button:hover {
+  .button-hover-muted();
+}
+.button-primary {
+  .btn-primary();
+  margin-right: 10px;
+}
+.button-primary:hover {
+  .button-primary-hover();
+}
+
+.input-address {
+  .input-common();
+  padding-left: 5px;
+  width: 100%;
+}
+
+.input-address:focus {
+  outline: none;
+}
+
+@import "../../styles/shared.less";

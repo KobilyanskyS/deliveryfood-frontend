@@ -1,0 +1,32 @@
+<header class="header">
+  <a routerLink="/" class="logo"
+    ><img src="images/logo.svg" alt="Logo" class="logo"
+  /></a>
+  <div class="buttons">
+    @if (!isAuthenticated() && !isLoginPage()) {
+    <button class="button button-primary" [routerLink]="['/login']">
+      <img src="icons/user.svg" alt="User" class="button-icon" /><span
+        class="button-text"
+        >Войти</span
+      >
+    </button>
+    <button class="button" id="cart-button" (click)="openCart()">
+      <img src="icons/shopping-cart.svg" alt="" class="button-icon" />
+      <span class="button-text">Корзина</span>
+      <span *ngIf="total() > 0" class="cart-count">({{ total() }})</span>
+    </button>
+    } @else if ((isAuthenticated())){
+    <button class="button button-primary" [routerLink]="['/profile']">
+      <img src="icons/user.svg" alt="User" class="button-icon" /><span
+        class="button-text"
+        >Профиль</span
+      >
+    </button>
+    <button class="button" id="cart-button" (click)="openCart()">
+      <img src="icons/shopping-cart.svg" alt="" class="button-icon" />
+      <span class="button-text">Корзина</span>
+      <span *ngIf="total() > 0" class="cart-count">({{ total() }})</span>
+    </button>
+    }
+  </div>
+</header>
